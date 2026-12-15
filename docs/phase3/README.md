@@ -1,24 +1,26 @@
-﻿# Phase III  Database (PDB) Creation
+﻿# Phase III  Database (PDB) Creation & Verification
 
 ## Environment
 - **Oracle version:** Oracle AI Database 26ai Free (Windows)
-- **CDB:** FREE
-- **PDB used:** AR_PDB_20252IMA134 (READ WRITE, CON_ID 4)
-- **Application User:** teatrack_user (local user in PDB)
-- **Password:** TeaTrack_User_2026
+- **CDB:** FREE (CDB)
+- **PDB used:** AR_PDB_20252IMA134 (CON_ID 4, READ WRITE)
+- **Application User:** 	eatrack_user (Local user inside AR_PDB_20252IMA134, COMMON = NO)
 - **Default tablespace:** USERS
 - **Grants:** CONNECT, RESOURCE, CREATE VIEW, CREATE PROCEDURE, CREATE TRIGGER, CREATE SEQUENCE
 
-## Verification Steps
-1. Connected as SYSDBA  SHOW PDBS;  AR_PDB_20252IMA134 READ WRITE (CON_ID 4)
-2. Switched container: ALTER SESSION SET CONTAINER = AR_PDB_20252IMA134;
-3. Created teatrack_user + grants  Grant succeeded
-4. Verified: SELECT username, common, con_id FROM cdb_users WHERE username='TEATRACK_USER';  NO, CON_ID 4
-5. Connected as teatrack_user to localhost:1521/AR_PDB_20252IMA134  success
+## Verification Evidence
+The combined screenshot pdb_and_user_verification.png captures the full verification sequence in SQL*Plus:
+1. **Root Container Check:** SELECT SYS_CONTEXT('USERENV','CON_NAME') FROM dual;  CDB
+2. **PDB Status:** SELECT con_id, name, open_mode FROM v;
+   - FREEPDB1 (CON_ID 3)  READ WRITE
+   - AR_PDB_20252IMA134 (CON_ID 4)  READ WRITE
+3. **Container Switch:** ALTER SESSION SET CONTAINER = AR_PDB_20252IMA134;  Session altered.
+4. **PDB Connection Check:** SELECT SYS_CONTEXT('USERENV','CON_NAME') FROM dual;  AR_PDB_20252IMA134
+5. **User Verification:** SELECT username, common, con_id FROM cdb_users WHERE username='TEATRACK_USER';  TEATRACK_USER, NO, 4
 
-## Screenshots
-- screenshot_pdbs.png  SHOW PDBS output
-- screenshot_connection.png  SYS_CONTEXT con_name = AR_PDB_20252IMA134
-- screenshot_user.png  CDB_USERS showing TEATRACK_USER (NO, CON_ID 4)
-- screenshot_grant.png  GRANT succeeded
-- screenshot_connection_user.png  login as teatrack_user
+## Scripts Included
+- database/pdb_setup.sql  Reference script for PDB creation
+- database/user_setup.sql  Creates 	eatrack_user inside AR_PDB_20252IMA134 and grants privileges
+
+## Screenshot
+- pdb_and_user_verification.png  Combined SQL*Plus screenshot proving PDB open mode, container switch, and user creation
