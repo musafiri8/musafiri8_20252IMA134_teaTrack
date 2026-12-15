@@ -1,0 +1,52 @@
+﻿@startuml
+title teaTrack  Tea Delivery & Payment Process (Swimlane)
+
+|Farmer|
+start
+:Deliver green leaf to shed;
+
+|Shed Clerk|
+:Weigh green leaf (kg);
+:Assign quality grade (A/B/C);
+:Enter delivery in System;
+
+|System (Oracle DB / PL/SQL)|
+if (Weight > 0 and Date <= Today and Valid Grade?) then (Yes)
+  :record_delivery procedure;
+  :Insert into DELIVERY table;
+  :Write to AUDIT_LOG;
+else (No)
+  :RAISE_APPLICATION_ERROR\n(e_invalid_grade / invalid weight);
+  stop
+endif
+
+|Cooperative Manager|
+:Review deliveries for period;
+:Call create_payment_batch;
+
+|System (Oracle DB / PL/SQL)|
+:Iterate deliveries per farmer (Cursor);
+:Calculate gross via fn_quality_adjust(weight, grade);
+:Deduct charges -> net_amount;
+
+if (Already paid in this period?) then (Yes)
+  :Trigger blocks double payment\n(e_double_payment);
+  stop
+else (No)
+  :Insert into PAYMENT table;
+  :Write to AUDIT_LOG;
+endif
+
+|Manager / Cashier|
+:Approve payment batch;
+:Disburse payment to farmer;
+:Mark payment as PAID;
+
+|System (Oracle DB / PL/SQL)|
+:Update PAYMENT status;
+:Write final AUDIT_LOG entry;
+
+|Farmer|
+:Receive payment & receipt;
+stop
+@enduml
