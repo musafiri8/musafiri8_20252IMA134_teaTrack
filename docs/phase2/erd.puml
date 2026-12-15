@@ -1,0 +1,82 @@
+﻿@startuml
+title teaTrack  Entity Relationship Diagram (3NF)
+
+hide circle
+skinparam linetype ortho
+
+entity "COOPERATIVE" as coop {
+  * cooperative_id : VARCHAR2(10) <<PK>>
+  --
+  name : VARCHAR2(100)
+  district : VARCHAR2(50)
+}
+
+entity "SHED" as shed {
+  * shed_id : VARCHAR2(10) <<PK>>
+  --
+  location : VARCHAR2(100)
+  cooperative_id : VARCHAR2(10) <<FK>>
+}
+
+entity "FARMER" as farmer {
+  * farmer_id : VARCHAR2(10) <<PK>>
+  --
+  name_code : VARCHAR2(20)
+  shed_id : VARCHAR2(10) <<FK>>
+  join_date : DATE
+}
+
+entity "GRADE_RATE" as grade {
+  * grade : VARCHAR2(2) <<PK>>
+  --
+  rate_per_kg : NUMBER(10,2)
+  effective_date : DATE
+}
+
+entity "DELIVERY" as delivery {
+  * delivery_id : VARCHAR2(10) <<PK>>
+  --
+  farmer_id : VARCHAR2(10) <<FK>>
+  shed_id : VARCHAR2(10) <<FK>>
+  delivery_date : DATE
+  weight_kg : NUMBER(8,2)
+  grade : VARCHAR2(2) <<FK>>
+}
+
+entity "PAYMENT_BATCH" as batch {
+  * batch_id : VARCHAR2(10) <<PK>>
+  --
+  period_start : DATE
+  period_end : DATE
+  status : VARCHAR2(20)
+}
+
+entity "PAYMENT" as payment {
+  * payment_id : VARCHAR2(10) <<PK>>
+  --
+  batch_id : VARCHAR2(10) <<FK>>
+  farmer_id : VARCHAR2(10) <<FK>>
+  gross_amount : NUMBER(12,2)
+  deductions : NUMBER(12,2)
+  net_amount : NUMBER(12,2)
+}
+
+entity "AUDIT_LOG" as audit {
+  * audit_id : NUMBER <<PK>>
+  --
+  table_name : VARCHAR2(50)
+  action : VARCHAR2(20)
+  user_name : VARCHAR2(50)
+  action_time : TIMESTAMP
+  old_value : VARCHAR2(4000)
+  new_value : VARCHAR2(4000)
+}
+
+coop ||--o{ shed
+shed ||--o{ farmer
+farmer ||--o{ delivery
+shed ||--o{ delivery
+grade ||--o{ delivery
+batch ||--o{ payment
+farmer ||--o{ payment
+@enduml
