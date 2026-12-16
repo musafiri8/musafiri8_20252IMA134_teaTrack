@@ -32,4 +32,5 @@
 
 ## Screenshots (to add)
 - 	ables_created.png  DESC / USER_TABLES output
-- ow_counts.png  validate_phase4.sql output
+- 
+ow_counts.png  validate_phase4.sql output
