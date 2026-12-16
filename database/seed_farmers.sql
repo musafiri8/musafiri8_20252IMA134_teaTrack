@@ -1,4 +1,4 @@
-﻿-- Phase IV: Seed 50 farmers (anonymized IDs)
+-- Phase IV: Seed 50 farmers (anonymized IDs)
 INSERT INTO FARMER VALUES ('F001', 'CODE001', 'S01', DATE '2024-01-15');
 INSERT INTO FARMER VALUES ('F002', 'CODE002', 'S02', DATE '2024-01-15');
 INSERT INTO FARMER VALUES ('F003', 'CODE003', 'S03', DATE '2024-01-15');

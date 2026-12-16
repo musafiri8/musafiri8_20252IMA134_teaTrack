@@ -1,4 +1,4 @@
-﻿-- Phase IV: Seed reference data
+-- Phase IV: Seed reference data
 
 INSERT INTO COOPERATIVE VALUES ('C01', 'Kigali Tea Cooperative', 'Kigali');
 INSERT INTO COOPERATIVE VALUES ('C02', 'Rwamagana Tea Cooperative', 'Rwamagana');

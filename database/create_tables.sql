@@ -1,4 +1,4 @@
-﻿-- Phase IV: Create 3NF Tables inside AR_PDB_20252IMA134 as teatrack_user
+-- Phase IV: Create 3NF Tables inside AR_PDB_20252IMA134 as teatrack_user
 
 CREATE TABLE COOPERATIVE (
     cooperative_id VARCHAR2(10) PRIMARY KEY,

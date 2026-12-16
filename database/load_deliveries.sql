@@ -1,4 +1,4 @@
-﻿-- Phase IV: Load 500 synthetic delivery records
+-- Phase IV: Load 500 synthetic delivery records
 SET DEFINE OFF;
 INSERT INTO DELIVERY (delivery_id, farmer_id, shed_id, delivery_date, weight_kg, grade) VALUES ('D0001', 'F034', 'S01', DATE '2026-01-08', 41.1, 'A');
 INSERT INTO DELIVERY (delivery_id, farmer_id, shed_id, delivery_date, weight_kg, grade) VALUES ('D0002', 'F014', 'S04', DATE '2026-01-31', 23.7, 'C');

@@ -1,4 +1,4 @@
-﻿-- Phase III: Create Pluggable Database for teaTrack
+-- Phase III: Create Pluggable Database for teaTrack
 -- Run as SYSDBA in the root container (CDB)
 
 CREATE PLUGGABLE DATABASE teatrack_pdb

@@ -1,4 +1,4 @@
-﻿-- Phase IV: Validation queries
+-- Phase IV: Validation queries
 SET LINESIZE 200
 SET PAGESIZE 100
 
