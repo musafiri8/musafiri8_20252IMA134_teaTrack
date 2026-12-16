@@ -1,4 +1,3 @@
--- Trigger 1: Validate delivery (weight > 0, date not future, grade valid)
 CREATE OR REPLACE TRIGGER trg_delivery_validate
 BEFORE INSERT OR UPDATE ON DELIVERY
 FOR EACH ROW
@@ -6,18 +5,15 @@ BEGIN
   IF :NEW.weight_kg IS NULL OR :NEW.weight_kg <= 0 THEN
     RAISE_APPLICATION_ERROR(-20010, 'Trigger: weight_kg must be > 0');
   END IF;
-
   IF :NEW.delivery_date > SYSDATE THEN
     RAISE_APPLICATION_ERROR(-20011, 'Trigger: delivery_date cannot be in the future');
   END IF;
-
   IF :NEW.grade NOT IN ('A','B','C') THEN
     RAISE_APPLICATION_ERROR(-20012, 'Trigger: invalid grade ' || :NEW.grade);
   END IF;
 END;
 /
 
--- Trigger 2: Audit DELIVERY changes
 CREATE OR REPLACE TRIGGER trg_delivery_audit
 AFTER INSERT OR UPDATE OR DELETE ON DELIVERY
 FOR EACH ROW
@@ -37,7 +33,6 @@ BEGIN
 END;
 /
 
--- Trigger 3: Audit PAYMENT changes
 CREATE OR REPLACE TRIGGER trg_payment_audit
 AFTER INSERT OR UPDATE OR DELETE ON PAYMENT
 FOR EACH ROW
@@ -56,7 +51,6 @@ BEGIN
 END;
 /
 
--- Trigger 4: Block double payment in the same batch for the same farmer
 CREATE OR REPLACE TRIGGER trg_block_double_payment
 BEFORE INSERT ON PAYMENT
 FOR EACH ROW
@@ -73,7 +67,6 @@ BEGIN
 END;
 /
 
--- Trigger 5: Restriction rule  no deliveries older than 30 days (if inserted after the fact)
 CREATE OR REPLACE TRIGGER trg_restrict_delivery_window
 BEFORE INSERT ON DELIVERY
 FOR EACH ROW
